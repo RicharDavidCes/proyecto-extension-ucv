@@ -1,0 +1,54 @@
+@startuml cun-general
+title Modelo de Negocio - Casos de Uso de Negocio (CUN)\nCoordinación de Extensión - Facultad de Ciencias (UCV)
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+skinparam actor {
+    BackgroundColor #E3F2FD
+    BorderColor #1565C0
+}
+
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #263238
+}
+
+' ACTORES DE NEGOCIO
+actor/ "Interesado / Cliente" as Cliente
+actor/ "Entidad Académica /\nCo-organizador" as Coorganizador
+actor/ "Ponente / Participante" as Ponente
+
+' LÍMITE DEL NEGOCIO
+rectangle "Coordinación de Extensión - Facultad de Ciencias (UCV)" {
+
+    package "Alquiler de Espacios Físicos" #FAFAFA {
+        usecase/ "CUN-01\nMantener Oferta de\nEspacios y Equipamiento" as CUN01
+        usecase/ "CUN-02\nAlquilar Espacio Físico" as CUN02
+        usecase/ "CUN-03\nConciliar y Auditar\nIngresos Financieros" as CUN03
+    }
+
+    package "Organización y Apoyo de Eventos Académicos" #FAFAFA {
+        usecase/ "CUN-04\nOrganizar Evento Académico" as CUN04
+        usecase/ "CUN-05\nPostular y Programar\nTrabajo Académico" as CUN05
+    }
+}
+
+' Actor de Negocio externo receptor de reportes / auditoría
+actor/ "Administración /\nAuditoría de Facultad" as Auditoria
+
+' ASOCIACIONES 
+Cliente --> CUN02
+
+Coorganizador --> CUN01
+Coorganizador --> CUN04
+
+Ponente --> CUN05
+
+CUN03 <-- Auditoria
+
+@enduml
