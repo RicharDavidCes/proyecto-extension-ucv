@@ -1,0 +1,69 @@
+@startuml Proyecto
+left to right direction
+
+actor "Interesado / Cliente" as Cliente
+actor "Coordinador / Administrador de Extensión" as Coordinador
+actor "Personal Operativo" as PersonalOp
+actor "Ponente / Participante" as Ponente
+
+package "Gestión de Espacios y Catálogo"{
+    usecase "Registrar espacio físico" as CU01_01_Registrar
+    usecase "Actualizar equipamiento y mobiliario" as CU01_02_Actualizar
+    usecase "Gestionar tarifas de alquiler" as CU01_03_Gestionar_tarifas
+    usecase "Consultar catálogo público de espacios" as CU01_04_Consultar
+}
+
+package "Alquileres y Finanzas"{
+    usecase "Consultar calendario de disponibilidad" as CU02_01_Consultar_calendario
+    usecase "Verificar disponibilidad" as CU02_02_Verificar
+    usecase "Solicitar alquiler de espacio" as CU02_03_Solicitar
+    usecase "Generar cotización" as CU02_04_Cotizar
+    usecase "Evaluar solicitud de alquiler" as CU02_05_Evaluar_solicitud
+    usecase "Registrar pago" as CU02_06_Registrar_pago
+    usecase "Emitir comprobante de pago" as CU02_07_Emitir
+    usecase "Consultar estado de solicitud y pago" as CU02_08_Consultar_Estado
+    usecase "Supervisar ejecución del evento" as CU02_09_Supervisar
+}
+
+package "Eventos Académicos"{
+    usecase "Crear evento académico" as CU03_01_Crear
+    usecase "Asignar comités organizadores" as CU03_02_Asignar_comites
+    usecase "Definir cronograma del evento" as CU03_03_Definir
+    usecase "Asignar logística de evento" as CU03_04_Asignar_logistica
+}
+
+package "Trabajos y Presentadores"{
+    usecase "Postular trabajo académico" as CU04_01_Postular
+    usecase "Evaluar trabajo académico" as CU04_02_evaluar_trabajo
+    usecase "Asignar espacio y horario a ponencia" as CU04_03_Asignar_horario
+    usecase "Consultar horario y salón asignado" as CU04_04_Consultar_horario
+}
+
+Cliente --> CU01_04_Consultar
+Cliente --> CU02_01_Consultar_calendario
+Cliente --> CU02_03_Solicitar
+Cliente --> CU02_08_Consultar_Estado
+
+Coordinador --> CU01_01_Registrar
+Coordinador --> CU01_02_Actualizar
+Coordinador --> CU01_03_Gestionar_tarifas
+Coordinador --> CU02_05_Evaluar_solicitud
+Coordinador --> CU02_06_Registrar_pago
+Coordinador --> CU03_01_Crear
+Coordinador --> CU03_02_Asignar_comites
+Coordinador --> CU03_03_Definir
+Coordinador --> CU03_04_Asignar_logistica
+Coordinador --> CU04_02_evaluar_trabajo
+Coordinador --> CU04_03_Asignar_horario
+
+PersonalOp --> CU01_02_Actualizar
+PersonalOp --> CU02_01_Consultar_calendario
+PersonalOp --> CU02_09_Supervisar
+
+Ponente --> CU04_01_Postular
+Ponente --> CU04_04_Consultar_horario
+
+CU02_03_Solicitar ..> CU02_02_Verificar : <<include>>
+CU02_03_Solicitar ..> CU02_04_Cotizar : <<include>>
+CU02_07_Emitir ..> CU02_06_Registrar_pago : <<extend>>
+@enduml
