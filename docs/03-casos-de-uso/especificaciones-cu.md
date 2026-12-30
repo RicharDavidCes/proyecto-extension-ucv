@@ -325,7 +325,7 @@
   6. El sistema registra el trabajo en estado *Postulado* y genera una confirmación.
 * **Flujos Alternativos / Excepciones:**
   * **4a. Datos incompletos:** El sistema indica los campos faltantes y no permite enviar la postulación hasta completarlos.
-* **Postcondiciones:** El trabajo académico queda registrado en el sistema en espera de evaluación por el Coordinador.
+* **Postcondiciones:** El trabajo académico queda registrado en el sistema en espera de evaluación (ver **CU04_02_evaluar_trabajo**).
 
 ---
 
@@ -338,7 +338,7 @@
   3. El Coordinador revisa la postulación y selecciona *Aprobar* (o *Rechazar*).
   4. El sistema actualiza el estado del trabajo a *Aprobado* y notifica al Ponente.
 * **Flujos Alternativos / Excepciones:**
-  * **3a. Trabajo rechazado:** El Coordinador selecciona *Rechazar* y opcionalmente ingresa observaciones. El sistema actualiza el estado a *Rechazada* y notifica al Ponente.
+  * **3a. Trabajo rechazado:** El Coordinador selecciona *Rechazar* y opcionalmente ingresa observaciones. El sistema actualiza el estado a *Rechazado* y notifica al Ponente.
 * **Postcondiciones:** El trabajo académico cambia de estado a *Aprobado* (listo para asignación de horario) o *Rechazado*.
 
 ---

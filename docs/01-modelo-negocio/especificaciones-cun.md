@@ -84,15 +84,15 @@ Son los roles internos que ejecutan las actividades dentro de la Coordinación d
 1. El **Interesado / Cliente** consulta el catálogo público de oferta de espacios y solicita información o disponibilidad para una fecha, horario y tipo de actividad (curso corto, acto de grado, conferencia, feria académica o reunión corporativa).
 2. El **Coordinador de Extensión** registra o actualiza la ficha de perfilamiento histórico del interesado (persona natural, empresa privada u organismo público).
 3. El **Coordinador de Extensión** verifica la disponibilidad del espacio solicitado en el calendario institucional para garantizar que no existan solapamientos con otros alquileres ni con eventos académicos.
-4. Confirmada la disponibilidad, el **Coordinador de Extensión** elabora y entrega una cotización según las tarifas vigentes y los servicios/equipos requeridos, generando una **reserva temporal** sobre el espacio y horario.
-5. El **Interesado / Cliente** acepta la cotización y realiza el abono o pago total acordado para formalizar el arrendamiento.
-6. El **Coordinador de Extensión** verifica el pago (dejando registro en estado *Abonado* o *Liquidado*), emite el comprobante correspondiente y realiza la **aprobación formal** de la solicitud, convirtiendo la reserva temporal en confirmada.
+4. Confirmada la disponibilidad, el **Coordinador de Extensión** elabora y entrega una cotización según las tarifas vigentes y los servicios/equipos requeridos, generando una **reserva temporal** sobre el espacio y horario al confirmarse la solicitud.
+5. El **Coordinador de Extensión** evalúa la solicitud y realiza la **aprobación formal**, confirmando la reserva del espacio y registrando el estado financiero inicial como *Pendiente*.
+6. El **Interesado / Cliente** realiza el abono o pago total acordado; el **Coordinador de Extensión** registra y verifica el pago (actualizando el estado a *Abonado* o *Liquidado*) y emite el comprobante correspondiente.
 7. En la fecha programada, el **Personal Operativo** verifica la adecuación y dotación del espacio, entrega las instalaciones al cliente y realiza el seguimiento logístico durante la ejecución y cierre de la actividad contratada.
 
 #### Flujos Alternos
 - **FA-1 (Espacio no disponible / solapamiento):** En el paso 3, si el espacio ya está reservado o asignado a un evento académico en ese bloque horario, el Coordinador propone espacios o fechas alternativas. Si el interesado no acepta, la solicitud se cierra sin concretar alquiler, conservando igualmente su ficha en el registro histórico.
-- **FA-2 (Cotización no aceptada o vencimiento de reserva temporal):** Si el Interesado desiste o vence el plazo de la reserva temporal sin confirmar pago, el Coordinador cancela la reserva y libera el espacio en el calendario; la ficha del interesado y el historial de la solicitud se conservan.
-- **FA-3 (Liquidación de saldo pendiente):** Si la aprobación se realizó con un abono inicial (*Abonado*), el Interesado liquida el saldo restante antes de la ejecución de la actividad; el Coordinador actualiza el estado del pago a *Liquidado* y emite el comprobante final.
+- **FA-2 (Solicitud rechazada o desistimiento):** Si el Interesado desiste de la cotización o el Coordinador rechaza la solicitud en el paso 5, se cancela la reserva temporal y se libera el espacio en el calendario; la ficha del interesado y el historial de la solicitud se conservan.
+- **FA-3 (Liquidación de saldo pendiente):** Si el pago inicial correspondió a un abono (*Abonado*), el Interesado liquida el saldo restante antes de la ejecución de la actividad; el Coordinador actualiza el estado del pago a *Liquidado* y emite el comprobante final.
 
 #### Postcondiciones
 - **Éxito:** El evento contratado se ejecuta en el espacio reservado sin solapamientos, el pago queda registrado y el historial del cliente queda actualizado.
@@ -158,7 +158,7 @@ Son los roles internos que ejecutan las actividades dentro de la Coordinación d
 2. El **Coordinador de Extensión** verifica la disponibilidad en el calendario institucional para las fechas solicitadas, asegurando que no haya solapamiento con alquileres comerciales ni con otros eventos académicos.
 3. El **Coordinador de Extensión** y el **Comité Organizador** definen la estructura del evento: cronograma general, bloques horarios, conformación de comités organizadores/evaluadores y asignación de salones paralelos según aforo y equipamiento.
 4. El **Coordinador de Extensión** bloquea formalmente los espacios físicos y bloques horarios en el calendario institucional.
-5. El **Personal Operativo** planifica y asigna los recursos de apoyo necesarios (equipos audiovisuales, conectividad, señalización y soporte técnico en sala) para cada salón paralelo.
+5. El **Coordinador de Extensión** asigna formalmente los recursos de apoyo necesarios (equipos audiovisuales, conectividad, señalización y soporte técnico en sala) para cada salón paralelo, en coordinación con el **Personal Operativo**, quien se encarga de su preparación y supervisión durante la ejecución del evento.
 6. La **Entidad Académica / Co-organizador** recibe y valida el plan logístico y cronograma base del evento, habilitando la fase de recepción de trabajos y participantes (`CUN-05`).
 
 #### Flujos Alternos
