@@ -5,6 +5,24 @@
 
 ---
 
+## Módulo 0: Seguridad / Acceso
+
+### CU00_01_Iniciar_sesion – Iniciar sesión
+* **Actor(es):** Interesado / Cliente, Coordinador / Administrador de Extensión, Personal Operativo, Ponente / Participante.
+* **Precondiciones:** El usuario posee una cuenta registrada en el sistema con un rol asignado.
+* **Flujo Básico:**
+  1. El usuario accede a la pantalla de inicio de sesión.
+  2. El sistema solicita las credenciales (correo/usuario y contraseña).
+  3. El usuario ingresa sus datos y selecciona *Ingresar*.
+  4. El sistema valida las credenciales y verifica el rol del usuario.
+  5. El sistema concede acceso y redirige al panel correspondiente según el rol.
+* **Flujos Alternativos / Excepciones:**
+  * **4a. Credenciales inválidas:** El sistema muestra un mensaje de error e impide el acceso sin revelar si falló el usuario o la contraseña.
+  * **4b. Campos vacíos:** El sistema solicita completar ambos campos antes de validar.
+* **Postcondiciones:** El usuario inicia sesión de forma autenticada con los permisos de su rol.
+
+---
+
 ## Módulo 1: Gestión de Espacios y Catálogo
 
 ### CU01_01_Registrar – Registrar espacio físico
@@ -86,7 +104,7 @@
 ---
 
 ### CU02_02_Verificar – Verificar disponibilidad
-* **Actor(es):** Sistema (incluido por **CU02_03_Solicitar**).
+* **Actor(es):** Interesado / Cliente, Coordinador / Administrador de Extensión (indirectos; incluido por **CU02_03_Solicitar**, **CU03_04_Asignar_logistica** y **CU04_03_Asignar_horario**).
 * **Precondiciones:** Se ha seleccionado un espacio físico, una fecha y un bloque horario específico.
 * **Flujo Básico:**
   1. El sistema consulta las reservas temporales, alquileres aprobados y eventos académicos programados para ese espacio y fecha.
@@ -100,7 +118,7 @@
 
 ### CU02_03_Solicitar – Solicitar alquiler de espacio
 * **Actor(es):** Interesado / Cliente.
-* **Precondiciones:** El usuario ha iniciado sesión en el sistema, tiene su perfil/ficha registrada y existen espacios habilitados en el catálogo.
+* **Precondiciones:** El usuario ha iniciado sesión en el sistema, tiene su perfil/ficha registrada (ver **CU02_10_Gestionar_ficha**) y existen espacios habilitados en el catálogo.
 * **Flujo Básico:**
   1. El Cliente selecciona un espacio del catálogo y elige la fecha y el bloque horario deseado.
   2. El sistema ejecuta **CU02_02_Verificar (Verificar disponibilidad)** para comprobar que no exista solapamiento con otros alquileres o eventos académicos.
@@ -116,7 +134,7 @@
 ---
 
 ### CU02_04_Cotizar – Generar cotización
-* **Actor(es):** Sistema (incluido por **CU02_03_Solicitar**).
+* **Actor(es):** Interesado / Cliente (indirecto; incluido por **CU02_03_Solicitar**).
 * **Precondiciones:** El espacio físico seleccionado tiene tarifas vigentes configuradas.
 * **Flujo Básico:**
   1. El sistema obtiene la tarifa vigente del espacio físico seleccionado.
@@ -200,6 +218,36 @@
 
 ---
 
+### CU02_10_Gestionar_ficha – Gestionar ficha de interesado
+* **Actor(es):** Coordinador / Administrador de Extensión, Interesado / Cliente.
+* **Precondiciones:** El usuario ha iniciado sesión en el sistema.
+* **Flujo Básico:**
+  1. El usuario accede a la sección de registro o perfilamiento de interesados.
+  2. El sistema muestra el formulario con los datos del interesado (tipo: persona natural, empresa privada u organismo público; identificación, contacto e historial).
+  3. El usuario registra o actualiza la información del perfil.
+  4. El sistema valida que los campos obligatorios estén completos y sin duplicados.
+  5. El sistema guarda los cambios en la ficha histórica del interesado.
+* **Flujos Alternativos / Excepciones:**
+  * **4a. Datos incompletos o duplicados:** El sistema indica el error y solicita corregir antes de guardar.
+* **Postcondiciones:** La ficha histórica del interesado queda registrada o actualizada en el sistema, haya concretado o no un alquiler previo.
+
+---
+
+### CU02_11_Reportes – Generar reportes financieros y administrativos
+* **Actor(es):** Coordinador / Administrador de Extensión.
+* **Precondiciones:** El usuario ha iniciado sesión como Coordinador y existen registros de solicitudes y/o pagos en el sistema.
+* **Flujo Básico:**
+  1. El Coordinador accede al módulo de reportes financieros y administrativos.
+  2. El sistema muestra los filtros disponibles (rango de fechas, estado de pago, tipo de espacio o cliente).
+  3. El Coordinador selecciona los criterios deseados y solicita generar el reporte.
+  4. El sistema recopila y consolida los ingresos percibidos, saldos pendientes y abonos registrados.
+  5. El sistema muestra el reporte en pantalla con opción de exportación para auditoría financiera.
+* **Flujos Alternativos / Excepciones:**
+  * **4a. Sin registros en el período:** El sistema informa que no existen movimientos que coincidan con los filtros seleccionados.
+* **Postcondiciones:** Se genera el reporte administrativo/financiero para facilitar la auditoría de los recursos captados.
+
+---
+
 ## Módulo 3: Eventos Académicos
 
 ### CU03_01_Crear – Crear evento académico
@@ -214,7 +262,7 @@
   6. El sistema registra el evento en el sistema.
 * **Flujos Alternativos / Excepciones:**
   * **4a. Fechas inválidas:** El sistema notifica el error en el rango de fechas y solicita corregirlo.
-* **Postcondiciones:** El evento académico queda creado y   listo para la asignación de comités, cronograma y logística.
+* **Postcondiciones:** El evento académico queda creado y listo para la asignación de comités, cronograma y logística.
 
 ---
 
@@ -255,7 +303,7 @@
   1. El Coordinador selecciona un evento y accede a la sección de logística.
   2. El sistema muestra los salones paralelos disponibles y el listado de recursos de apoyo.
   3. El Coordinador asigna los salones paralelos y los recursos necesarios para el desarrollo del evento.
-  4. El sistema verifica que los salones no estén ocupados por otras actividades en las mismas fechas/horas.
+  4. El sistema ejecuta **CU02_02_Verificar (Verificar disponibilidad)** para comprobar que los salones no estén ocupados por otras actividades en las mismas fechas/horas.
   5. El Coordinador confirma la asignación logística.
 * **Flujos Alternativos / Excepciones:**
   * **4a. Salón ocupado:** El sistema informa el choque de horario y sugiere seleccionar otro espacio disponible.
@@ -282,7 +330,7 @@
 ---
 
 ### CU04_02_evaluar_trabajo – Evaluar trabajo académico
-* **Actor(es):** Coordinador / Administrador de Extensión.
+* **Actor(es):** Coordinador / Administrador de Extensión *(Nota de trazabilidad: la evaluación académica la realiza el Comité Organizador y el Coordinador registra el dictamen en el sistema)*.
 * **Precondiciones:** El usuario ha iniciado sesión como Coordinador y existen trabajos académicos en estado *Postulado*.
 * **Flujo Básico:**
   1. El Coordinador accede al listado de trabajos postulados y selecciona uno.
@@ -302,7 +350,7 @@
   1. El Coordinador selecciona un trabajo académico aprobado.
   2. El sistema muestra los espacios y bloques horarios disponibles dentro del evento.
   3. El Coordinador selecciona el espacio y bloque horario para la presentación.
-  4. El sistema verifica que no exista solapamiento en ese espacio ni con el mismo ponente.
+  4. El sistema ejecuta **CU02_02_Verificar (Verificar disponibilidad)** para comprobar que no exista solapamiento en ese espacio ni con el mismo ponente.
   5. El Coordinador confirma la asignación.
   6. El sistema vincula el trabajo al espacio y bloque horario dentro de la agenda del evento.
 * **Flujos Alternativos / Excepciones:**
